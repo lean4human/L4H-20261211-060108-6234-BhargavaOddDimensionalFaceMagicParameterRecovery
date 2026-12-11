@@ -24,6 +24,30 @@
           "value": "本题问的是，固定最小条目为公共平移量后，互不相同的实数条目能否确定奇维面幻超立方体的整个无序参数列。"
         }
       },
+      "review": {
+        "boundary_cases": "The first dimension is three. The empty even subset contributes zero before translation. The full entry count forces the two translated branches to be disjoint.",
+        "correspondence": {
+          "conclusion": "A permutation of all parameter positions identifies the two tuples coordinate by coordinate, including the position used for the inner translation.",
+          "correspondence": "The optional finite index represents position zero and the ordinary positions. The two disjuncts give the translated branches, and the pointwise equivalences give exact set equality.",
+          "definitions": "Take sums over even-cardinality subsets of the ordinary positions. Pair the resulting set with its inner translate and apply a single outer translation to the union.",
+          "hypotheses": "The dimension is odd and at least three. The finite real entry set has the full size of the cube. Both tuples realize this set with its least element as the common offset.",
+          "reviewer": "site-review-lSAezHxYJNBgIJnvXEXrxe6Irw4kOxpcQ_uXjB7oo78",
+          "scope": "The target addresses the real odd-dimensional recovery question in the final item. Bhargava separately identifies the even case, the orbit questions and the ring-module question.",
+          "source_statement": "The third item on page twenty-nine of Bhargava’s first arXiv version explicitly asks for the Lemma Seventeen analogue for every achievable real entry set."
+        },
+        "dependencies": "The target uses Mathlib finite sets, their sums, real arithmetic and index permutations. The source correspondence draws on the odd-dimensional entry formula and least-entry normalization in Bhargava’s paper.",
+        "domains": "The dimension is natural, the entries form a finite set of real numbers, and each realization uses one real parameter at each ordinary index and at the additional index.",
+        "evidence": {
+          "audit_sha256": "d47a103b2b4084874e959338592e90277f2bf9d4ec09ad960ecc04b3613a018a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "27ac0ae304310252b48466933f8bdcf8989bd46de39c7e6510b0c973f5f2ffbc"
+        },
+        "nonvacuity": "In dimension three, the ordinary parameters zero, two and four and the inner parameter one give the entries zero through seven. Reordering ordinary indices preserves the entry set.",
+        "preparer": "site-publication-ef06ccbe2264945fbeda1a00625c44cc2634a86f",
+        "reviewer": "site-review-lSAezHxYJNBgIJnvXEXrxe6Irw4kOxpcQ_uXjB7oo78",
+        "source_sha256": "3c14de8d949c201a158434672724f62e6c2fd5aed32f1afc8a900966c95b9bcd",
+        "target_digest": "4db6e2a28e12a456e9f6b73736035cf6fd018a558f3f59baa7a60876fcea45bb"
+      },
       "source": {
         "authors": [
           "Manjul Bhargava"
@@ -34,7 +58,7 @@
         "revision": "ef06ccbe2264945fbeda1a00625c44cc2634a86f",
         "sha256": "3c14de8d949c201a158434672724f62e6c2fd5aed32f1afc8a900966c95b9bcd"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4db6e2a28e12a456e9f6b73736035cf6fd018a558f3f59baa7a60876fcea45bb"
     }
   }
