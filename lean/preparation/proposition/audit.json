@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The smallest dimension is three. Dimension one is degenerate in Proposition Twenty. The even-dimensional comparison is a separate question.",
+      "clause": "domain-and-cardinality",
+      "conclusion": "Every dimension and real set satisfying these restrictions remains in scope for the conditional uniqueness assertion.",
+      "definitions": "The cardinality of a finite set of reals counts distinct numerical entries, as in the original achievable-set question.",
+      "dependencies": "The target uses natural number exponentiation, oddness and finite set cardinality to express these restrictions.",
+      "hypotheses": "The lower bound and oddness come from Lemma Seventeen. The full entry count is the number of vertices of an order-two cube in that dimension.",
+      "nonvacuity": "Dimension three admits a realization with the eight distinct entries from zero to seven, meeting the lower bound and full entry count.",
+      "quantifiers": "The quantifiers range over all allowed natural number dimensions and all finite sets of real entries of the specified size.",
+      "scope_and_credit": "Bhargava states the odd dimension range in Lemma Seventeen and extends the question to arbitrary achievable real sets on page twenty-nine.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The domain excludes the empty entry set. The minimum may be any real number, including zero or a negative number.",
+      "clause": "common-minimum",
+      "conclusion": "The conclusion compares parameters at a common offset, with the empty vertex placed at the least entry.",
+      "definitions": "Membership and comparison with every element express that the offset is the least element of the finite real entry set.",
+      "dependencies": "Only the order on the real numbers and the finite set membership relation are needed to express the minimum.",
+      "hypotheses": "Both realizations use this one offset. Every set of the prescribed cardinality is nonempty and therefore has a least entry.",
+      "nonvacuity": "The zero-through-seven example has least entry zero. Translating that example realizes any real value as the least entry.",
+      "quantifiers": "The real offset is quantified under membership and lower-bound conditions, which specify one value for each allowed entry set.",
+      "scope_and_credit": "Section Three places the least entry at the empty vertex. The discussion after Theorem Twenty-Three supplies the common-offset convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty subset contributes both the outer offset and that offset plus the inner parameter. A vanishing inner parameter collapses the two branches.",
+      "clause": "odd-entry-formula",
+      "conclusion": "The predicate describes the translated union of the even subset sums and their translate by the parameter at index zero.",
+      "definitions": "The ordinary coordinates use the some indices. The none coordinate gives the inner translation of the second copy. Both copies use the common outer shift.",
+      "dependencies": "The target uses evenness, sums over finite subsets and real addition. The odd-dimensional formula is stated in Section Three and Theorem Twenty-Three.",
+      "hypotheses": "Each branch uses the same collection of even-cardinality index subsets. The tuple coordinates are real numbers.",
+      "nonvacuity": "In dimension three, ordinary parameters zero, two and four yield the even entries from zero to six. An inner shift of one gives the other four entries.",
+      "quantifiers": "For each tuple and real test value, the entries predicate asks for an even subset of the ordinary indices and one of the two translation branches.",
+      "scope_and_credit": "Bhargava supplies this two-copy representation. The even-dimensional representation takes even subsets of the full parameter list.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An unattainable entry set gives no pair to compare. An existing tuple can be paired with itself.",
+      "clause": "both-realizations",
+      "conclusion": "Uniqueness is conditional on both tuples realizing the designated set, with both membership directions required for each tuple.",
+      "definitions": "The two membership equivalences say that the entry-set formula for each tuple gives exactly the same specified finite set.",
+      "dependencies": "The even subsets and the two independent shift choices account for exactly the required number of entry positions.",
+      "hypotheses": "Both set equalities hold at the common offset. Full cardinality forces distinct outputs across all allowed choices of subset and shift.",
+      "nonvacuity": "Swapping two ordinary coordinates of the normalized consecutive example gives distinct indexed tuples that produce the same entry set.",
+      "quantifiers": "Both tuples are universally quantified. Each membership equivalence also quantifies over every real number.",
+      "scope_and_credit": "The achievable-set wording on page twenty-nine supports the two-realization hypothesis and leaves arbitrary unattainable sets outside the test.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The position at index zero is included. Numerical values repeated at distinct positions are compared with multiplicity.",
+      "clause": "recovery-up-to-permutation",
+      "conclusion": "The value of the first tuple at each index equals the value of the second tuple at the corresponding permuted index.",
+      "definitions": "A permutation is a bijection of the entire index type, so the conclusion compares parameter lists with their multiplicities.",
+      "dependencies": "The target uses the standard finite-index permutation type. The permutation is the existence claim of the proposition.",
+      "hypotheses": "The shared entry set and its common least-entry offset are the inputs. The position used for the inner shift can participate in the permutation.",
+      "nonvacuity": "The consecutive example allows different nonzero parameters to serve as the inner shift, so permuting the full list is substantive.",
+      "quantifiers": "The permutation may depend on the pair of realizations and must align their values at every parameter index.",
+      "scope_and_credit": "Bhargava asks for this odd-dimensional analogue of Lemma Seventeen. The orbit question in the preceding item compares labeled cubes.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "27ac0ae304310252b48466933f8bdcf8989bd46de39c7e6510b0c973f5f2ffbc",
+  "repository": "lean4human/L4H-20261211-060108-6234-BhargavaOddDimensionalFaceMagicParameterRecovery",
+  "reviewer_operation": "site-review-lSAezHxYJNBgIJnvXEXrxe6Irw4kOxpcQ_uXjB7oo78",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and target cover the entire odd-dimensional part of Bhargava’s final question on printed page twenty-nine. Lemma Seventeen fixes the dimension restriction and the two-copy formula. Theorem Twenty-Three gives the entry-set representation and the ensuing discussion compares parameters at a fixed offset. A cube symmetry brings the least entry to the empty vertex without changing the entry set. The clauses check the real entry count, both directions of each realization equality, and a permutation on every parameter position. The assumptions preserve every achievable real entry set in the stated dimension range, and the conclusion expresses the proposed uniqueness direction.",
+  "source_digest": "3c14de8d949c201a158434672724f62e6c2fd5aed32f1afc8a900966c95b9bcd",
+  "target_id": "proposition"
+}

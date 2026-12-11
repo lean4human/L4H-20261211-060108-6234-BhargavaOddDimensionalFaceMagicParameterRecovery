@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n\\ge 3$ be odd and let $E\\subseteq\\mathbb{R}$ have $2^n$ distinct elements.",
+      "id": "domain-and-cardinality",
+      "lean_fragment": "∀ (n : ℕ), 3 ≤ n → Odd n →\n    ∀ (E : Finset ℝ) (a : ℝ), E.card = 2 ^ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The real entry set has cardinality $2^n$, and both representations use its least entry as the common additive offset.",
+      "id": "common-minimum",
+      "lean_fragment": "a ∈ E → (∀ x : ℝ, x ∈ E → a ≤ x) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $b=(b_0,\\ldots,b_n)\\in\\mathbb{R}^{n+1}$ define\n$$\nC(b)=\\left\\{\\sum_{i\\in S} b_i : S\\subseteq\\{1,\\ldots,n\\},\\ |S|\\text{ is even}\\right\\},\n\\qquad b_0+C(b)=\\{b_0+x:x\\in C(b)\\}.\n$$\nA tuple $b$ realizes $E$ if $E=a+\\bigl(C(b)\\cup(b_0+C(b))\\bigr)$, where adding $a$ translates every element of the union.",
+      "id": "odd-entry-formula",
+      "lean_fragment": "let entries : (Option (Fin n) → ℝ) → ℝ → Prop := fun b x =>\n          ∃ S : Finset (Fin n), Even S.card ∧\n            (x = a + S.sum (fun i => b (some i)) ∨\n             x = a + b none + S.sum (fun i => b (some i)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A tuple $b$ realizes $E$ if $E=a+\\bigl(C(b)\\cup(b_0+C(b))\\bigr)$, where adding $a$ translates every element of the union.\n\nFor every such $n$ and $E$, if two tuples $b$ and $c$ both realize $E$,",
+      "id": "both-realizations",
+      "lean_fragment": "∀ (b c : Option (Fin n) → ℝ),\n          (∀ x : ℝ, x ∈ E ↔ entries b x) →\n          (∀ x : ℝ, x ∈ E ↔ entries c x) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "must there be a permutation $\\pi$ of $\\{0,\\ldots,n\\}$ such that $b_i=c_{\\pi(i)}$ for every $i$?",
+      "id": "recovery-up-to-permutation",
+      "lean_fragment": "∃ π : Equiv.Perm (Option (Fin n)), ∀ i, b i = c (π i)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ef06ccbe2264945fbeda1a00625c44cc2634a86f",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses Bhargava’s odd-dimensional question through even-sized subset sums and a translated copy. It asks whether two realizations with the same least-entry offset agree up to a permutation of the complete parameter list.",
+      "credit": "Manjul Bhargava posed the question in the final item of Section Six, subsection Two. His Lemma Seventeen proves the consecutive-entry case. The odd-dimensional part of Theorem Twenty-Three gives the representation for achievable entry sets.",
+      "motivation": "When distinct real entries admit a face-magic arrangement, the recovery question asks what the unordered entries determine about its underlying parameters.",
+      "statement": "Let $n\\ge 3$ be odd and let $E\\subseteq\\mathbb{R}$ have $2^n$ distinct elements. Put $a=\\min E$. For $b=(b_0,\\ldots,b_n)\\in\\mathbb{R}^{n+1}$ define\n$$\nC(b)=\\left\\{\\sum_{i\\in S} b_i : S\\subseteq\\{1,\\ldots,n\\},\\ |S|\\text{ is even}\\right\\},\n\\qquad b_0+C(b)=\\{b_0+x:x\\in C(b)\\}.\n$$\nA tuple $b$ realizes $E$ if $E=a+\\bigl(C(b)\\cup(b_0+C(b))\\bigr)$, where adding $a$ translates every element of the union.\n\nFor every such $n$ and $E$, if two tuples $b$ and $c$ both realize $E$, must there be a permutation $\\pi$ of $\\{0,\\ldots,n\\}$ such that $b_i=c_{\\pi(i)}$ for every $i$?",
+      "title": "Bhargava’s recovery question for odd-dimensional face-magic hypercubes"
+    },
+    "zh": {
+      "contribution": "题面用偶数个下标的子集和及其平移来表述奇维推广。两组表示使用同一最小条目作公共平移量，所问的是两组完整参数列能否通过置换对应。",
+      "credit": "曼朱尔·巴尔加瓦在论文第六节第二小节的末项提出这个问题。他在引理十七证明连续条目的情形，并在定理二十三的奇维部分给出可实现条目集的表示。",
+      "motivation": "给定一组能够排成面幻超立方体的互异实数条目，本题问这些条目能够确定哪些参数信息。",
+      "statement": "设 $n\\ge 3$ 为奇数，$E\\subseteq\\mathbb{R}$ 恰有 $2^n$ 个不同元素。令 $a=\\min E$。对 $b=(b_0,\\ldots,b_n)\\in\\mathbb{R}^{n+1}$，定义\n$$\nC(b)=\\left\\{\\sum_{i\\in S} b_i : S\\subseteq\\{1,\\ldots,n\\},\\ |S|\\text{ 为偶数}\\right\\},\n\\qquad b_0+C(b)=\\{b_0+x:x\\in C(b)\\}.\n$$\n若 $E=a+\\bigl(C(b)\\cup(b_0+C(b))\\bigr)$，则称 $b$ 实现了 $E$，其中加上 $a$ 表示把并集的每个元素都平移 $a$。\n\n对每个这样的 $n$ 和 $E$，若两个参数组 $b$ 和 $c$ 都实现了 $E$，是否必有 $\\{0,\\ldots,n\\}$ 上的一个置换 $\\pi$，使每个 $i$ 都满足 $b_i=c_{\\pi(i)}$？",
+      "title": "巴尔加瓦关于奇维面幻超立方体的参数恢复问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-060108-6234-BhargavaOddDimensionalFaceMagicParameterRecovery",
+  "review_scope": {
+    "boundary_cases": "The first dimension is three. The empty even subset contributes zero before translation. The full entry count forces the two translated branches to be disjoint.",
+    "correspondence": {
+      "conclusion": "A permutation of all parameter positions identifies the two tuples coordinate by coordinate, including the position used for the inner translation.",
+      "correspondence": "The optional finite index represents position zero and the ordinary positions. The two disjuncts give the translated branches, and the pointwise equivalences give exact set equality.",
+      "definitions": "Take sums over even-cardinality subsets of the ordinary positions. Pair the resulting set with its inner translate and apply a single outer translation to the union.",
+      "hypotheses": "The dimension is odd and at least three. The finite real entry set has the full size of the cube. Both tuples realize this set with its least element as the common offset.",
+      "reviewer": "site-review-lSAezHxYJNBgIJnvXEXrxe6Irw4kOxpcQ_uXjB7oo78",
+      "scope": "The target addresses the real odd-dimensional recovery question in the final item. Bhargava separately identifies the even case, the orbit questions and the ring-module question.",
+      "source_statement": "The third item on page twenty-nine of Bhargava’s first arXiv version explicitly asks for the Lemma Seventeen analogue for every achievable real entry set."
+    },
+    "dependencies": "The target uses Mathlib finite sets, their sums, real arithmetic and index permutations. The source correspondence draws on the odd-dimensional entry formula and least-entry normalization in Bhargava’s paper.",
+    "domains": "The dimension is natural, the entries form a finite set of real numbers, and each realization uses one real parameter at each ordinary index and at the additional index.",
+    "nonvacuity": "In dimension three, the ordinary parameters zero, two and four and the inner parameter one give the entries zero through seven. Reordering ordinary indices preserves the entry set.",
+    "preparer": "site-publication-ef06ccbe2264945fbeda1a00625c44cc2634a86f",
+    "reviewer": "site-review-lSAezHxYJNBgIJnvXEXrxe6Irw4kOxpcQ_uXjB7oo78",
+    "source_sha256": "3c14de8d949c201a158434672724f62e6c2fd5aed32f1afc8a900966c95b9bcd",
+    "target_digest": "4db6e2a28e12a456e9f6b73736035cf6fd018a558f3f59baa7a60876fcea45bb"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Manjul Bhargava"
+    ],
+    "locator": "Section Six, subsection Two, printed page twenty-nine, the reference to Lemma Seventeen in the third and final question.",
+    "path": "README.md",
+    "prior_credit": "Manjul Bhargava posed the extension to arbitrary achievable real entry sets. His Lemma Seventeen treats consecutive entries, and the odd-dimensional part of Theorem Twenty-Three gives the entry-set representation.",
+    "revision": "ef06ccbe2264945fbeda1a00625c44cc2634a86f",
+    "sha256": "3c14de8d949c201a158434672724f62e6c2fd5aed32f1afc8a900966c95b9bcd"
+  },
+  "source_digest": "3c14de8d949c201a158434672724f62e6c2fd5aed32f1afc8a900966c95b9bcd",
+  "sources": {
+    "README.md": {
+      "sha256": "3c14de8d949c201a158434672724f62e6c2fd5aed32f1afc8a900966c95b9bcd"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ), 3 ≤ n → Odd n →\n    ∀ (E : Finset ℝ) (a : ℝ), E.card = 2 ^ n →\n      a ∈ E → (∀ x : ℝ, x ∈ E → a ≤ x) →\n        let entries : (Option (Fin n) → ℝ) → ℝ → Prop := fun b x =>\n          ∃ S : Finset (Fin n), Even S.card ∧\n            (x = a + S.sum (fun i => b (some i)) ∨\n             x = a + b none + S.sum (fun i => b (some i)))\n        ∀ (b c : Option (Fin n) → ℝ),\n          (∀ x : ℝ, x ∈ E ↔ entries b x) →\n          (∀ x : ℝ, x ∈ E ↔ entries c x) →\n          ∃ π : Equiv.Perm (Option (Fin n)), ∀ i, b i = c (π i)\n",
+    "state": "preparing",
+    "target_digest": "4db6e2a28e12a456e9f6b73736035cf6fd018a558f3f59baa7a60876fcea45bb"
+  },
+  "target_id": "proposition"
+}
