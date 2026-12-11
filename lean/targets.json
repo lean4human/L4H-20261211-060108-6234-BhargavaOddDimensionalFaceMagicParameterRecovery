@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-060108-6234-BhargavaOddDimensionalFaceMagicParameterRecovery",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $n\\ge 3$ be odd and let $E\\subseteq\\mathbb{R}$ have $2^n$ distinct elements. Put $a=\\min E$. For $b=(b_0,\\ldots,b_n)\\in\\mathbb{R}^{n+1}$ define\n$$\nC(b)=\\left\\{\\sum_{i\\in S} b_i : S\\subseteq\\{1,\\ldots,n\\},\\ |S|\\text{ is even}\\right\\},\n\\qquad b_0+C(b)=\\{b_0+x:x\\in C(b)\\}.\n$$\nA tuple $b$ realizes $E$ if $E=a+\\bigl(C(b)\\cup(b_0+C(b))\\bigr)$, where adding $a$ translates every element of the union.\n\nFor every such $n$ and $E$, if two tuples $b$ and $c$ both realize $E$, must there be a permutation $\\pi$ of $\\{0,\\ldots,n\\}$ such that $b_i=c_{\\pi(i)}$ for every $i$?",
+          "title": "Bhargava’s recovery question for odd-dimensional face-magic hypercubes",
+          "value": "This question asks whether distinct real entries determine the complete unordered parameter list for an odd-dimensional face-magic hypercube once the least entry is fixed as the common offset."
+        },
+        "zh": {
+          "statement": "设 $n\\ge 3$ 为奇数，$E\\subseteq\\mathbb{R}$ 恰有 $2^n$ 个不同元素。令 $a=\\min E$。对 $b=(b_0,\\ldots,b_n)\\in\\mathbb{R}^{n+1}$，定义\n$$\nC(b)=\\left\\{\\sum_{i\\in S} b_i : S\\subseteq\\{1,\\ldots,n\\},\\ |S|\\text{ 为偶数}\\right\\},\n\\qquad b_0+C(b)=\\{b_0+x:x\\in C(b)\\}.\n$$\n若 $E=a+\\bigl(C(b)\\cup(b_0+C(b))\\bigr)$，则称 $b$ 实现了 $E$，其中加上 $a$ 表示把并集的每个元素都平移 $a$。\n\n对每个这样的 $n$ 和 $E$，若两个参数组 $b$ 和 $c$ 都实现了 $E$，是否必有 $\\{0,\\ldots,n\\}$ 上的一个置换 $\\pi$，使每个 $i$ 都满足 $b_i=c_{\\pi(i)}$？",
+          "title": "巴尔加瓦关于奇维面幻超立方体的参数恢复问题",
+          "value": "本题问的是，固定最小条目为公共平移量后，互不相同的实数条目能否确定奇维面幻超立方体的整个无序参数列。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Manjul Bhargava"
+        ],
+        "locator": "Section Six, subsection Two, printed page twenty-nine, the reference to Lemma Seventeen in the third and final question.",
+        "path": "README.md",
+        "prior_credit": "Manjul Bhargava posed the extension to arbitrary achievable real entry sets. His Lemma Seventeen treats consecutive entries, and the odd-dimensional part of Theorem Twenty-Three gives the entry-set representation.",
+        "revision": "ef06ccbe2264945fbeda1a00625c44cc2634a86f",
+        "sha256": "3c14de8d949c201a158434672724f62e6c2fd5aed32f1afc8a900966c95b9bcd"
+      },
+      "state": "preparing",
+      "target_digest": "4db6e2a28e12a456e9f6b73736035cf6fd018a558f3f59baa7a60876fcea45bb"
+    }
+  }
 }
